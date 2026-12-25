@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-brand: "Bebas Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro", system-ui, "Segoe UI", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-porcelain: #F7FAFF;
+  --color-ink: #0A162E;
+  --color-slate-copy: #425573;
+  --color-sapphire-deep: #1E3A8A;
+  --color-sapphire: #2563EB;
+  --color-azure: #0284C7;
+  --color-sky-soft: #DBEAFE;
+}
+
+@layer base {
+  html {
+    background-color: #F7FAFF;
+    color: #0A162E;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro", system-ui, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    /* Premium porcelain white & sapphire blue layered studio finish + subtle hairline architectural grid */
+    background-color: #F7FAFF;
+    background-image:
+      radial-gradient(ellipse 78% 52% at 50% -10%, rgba(37, 99, 235, 0.14), rgba(247, 250, 255, 0) 68%),
+      radial-gradient(circle at 88% 24%, rgba(14, 165, 233, 0.12), rgba(247, 250, 255, 0) 44%),
+      radial-gradient(circle at 10% 58%, rgba(59, 130, 246, 0.09), rgba(247, 250, 255, 0) 46%),
+      radial-gradient(ellipse 68% 42% at 50% 100%, rgba(30, 64, 175, 0.1), rgba(247, 250, 255, 0) 70%),
+      linear-gradient(rgba(30, 64, 175, 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 64, 175, 0.032) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    background-attachment: fixed;
+    color: #0A162E;
+    overflow-x: hidden;
+    letter-spacing: -0.006em;
+  }
+
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.18);
+    color: #0A162E;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+.font-brand {
+  font-family: "Bebas Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.055em;
+}
+
+.blue-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0) 0%, rgba(37, 99, 235, 0.24) 50%, rgba(37, 99, 235, 0) 100%);
+}
+
+/* Signature Sapphire–Azure Gradient Text */
+.blue-text-gradient {
+  background: linear-gradient(115deg, #0F2E7A 0%, #1D4ED8 38%, #0284C7 72%, #2563EB 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Premium Royal Blue Action Button */
+.blue-btn {
+  background: linear-gradient(125deg, #1E40AF 0%, #2563EB 52%, #0284C7 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12px 30px -10px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.blue-btn:hover {
+  filter: brightness(1.06);
+  transform: translate3d(0, -1.5px, 0);
+  box-shadow: 0 18px 36px -10px rgba(37, 99, 235, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.blue-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
+.studio-card {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 247, 255, 0.92) 100%);
+  border: 1px solid rgba(30, 64, 175, 0.12);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 22px 54px -30px rgba(15, 42, 102, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-card:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(37, 99, 235, 0.28);
+  box-shadow: 0 30px 64px -26px rgba(37, 99, 235, 0.2), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.studio-card-featured {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(232, 242, 255, 0.95) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.38);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 26px 64px -24px rgba(37, 99, 235, 0.24), inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-card-featured:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 34px 74px -22px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Entrance & shimmer */
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes blue-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Website Opening Splash Animations (San Francisco quote reveal) */
+@keyframes intro-line {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes intro-quote {
+  0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes intro-progress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.intro-line {
+  animation: intro-line 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.intro-quote {
+  animation: intro-quote 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.intro-author {
+  animation: intro-quote 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+
+.intro-progress {
+  animation: intro-progress 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-fade-up { animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-up-delay-1 { animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+.animate-fade-up-delay-2 { animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+.animate-fade-up-delay-3 { animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+.animate-shimmer { animation: blue-shimmer 10s ease-in-out infinite; }
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .intro-line, .intro-quote, .intro-author, .intro-progress,
+  .animate-fade-up, .animate-fade-up-delay-1, .animate-fade-up-delay-2,
+  .animate-fade-up-delay-3, .animate-shimmer {
+    animation: none;
+  }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
