@@ -1,0 +1,6 @@
+{
+  "name": "Nexure Studio",
+  "description": "Nexure Studio builds artificial intelligence solutions for digital platforms today and is engineering physical AI platforms for the years ahead.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
